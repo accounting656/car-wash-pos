@@ -562,7 +562,7 @@
                   <td style="padding: 4px 6px; border: 1px solid #9ca3af; text-align: right; font-weight: 900; font-size: 13px;" id="mgrSlipNumCars">0</td>
                 </tr>
                 <tr>
-                  <td style="padding: 4px 6px; border: 1px solid #9ca3af; font-weight: 700;">Cars with Detailing Service<br><span style="font-size: 8.5px; font-weight: normal; color: #4b5563;">(Clay Bar, Ext &amp; Shampoo, Supreme, House Pack)</span></td>
+                  <td style="padding: 4px 6px; border: 1px solid #9ca3af; font-weight: 700;">Cars with Detailing Service<br><span style="font-size: 8.5px; font-weight: normal; color: #4b5563;">(Clay Bar, Ext &amp; Shampoo, Supreme, House Pack, Boat/RV)</span></td>
                   <td style="padding: 4px 6px; border: 1px solid #9ca3af; text-align: right; font-weight: 900; font-size: 13px;" id="mgrSlipNumDetailing">0</td>
                 </tr>
                 <tr style="background: #f3f4f6;">
@@ -1872,6 +1872,20 @@
   ];
   let activeServices = JSON.parse(JSON.stringify(standardServices));
 
+  const boatAndRvServices = {
+    "Boats": [
+      { id: 101, name: "15ft to 24ft — Wash and Detail", desc: "Complete marine wash and detail package for boats 15 ft to 24 ft.", basePrice: 250 },
+      { id: 102, name: "25ft to 29ft — Wash and Detail", desc: "Complete marine wash and detail package for boats 25 ft to 29 ft.", basePrice: 400 },
+      { id: 103, name: "30ft and Up — Wash and Detail", desc: "Complete marine wash and detail package for boats 30 ft and larger.", basePrice: 500 }
+    ],
+    "RVs": [
+      { id: 201, name: "20ft to 29ft — Exterior Detail", desc: "Full exterior wash and detail package for RVs 20 ft to 29 ft.", basePrice: 300 },
+      { id: 202, name: "30ft to 40ft — Exterior Detail", desc: "Full exterior wash and detail package for RVs 30 ft to 40 ft.", basePrice: 450 },
+      { id: 203, name: "40ft and Up — Exterior Detail", desc: "Full exterior wash and detail package for RVs 40 ft and larger.", basePrice: 500 }
+    ]
+  };
+  let activeBoatRvServices = JSON.parse(JSON.stringify(boatAndRvServices));
+
   async function loadAppData() {
     const statusDiv = document.getElementById("systemStatus");
     const dealerSelect = document.getElementById("dealerSelect");
@@ -2273,6 +2287,25 @@
       if (wasPromoApplied) newName += ` (${activePromo} -${promoDiscountPercent}%)`;
       return { ...service, prices: newPrices, name: newName };
     });
+
+    activeBoatRvServices = {};
+    for (let cat in boatAndRvServices) {
+      activeBoatRvServices[cat] = boatAndRvServices[cat].map(srv => {
+        let p = srv.basePrice;
+        let wasPromo = false;
+        if (activeAccountDisc > 0) p = p * (1 - activeAccountDisc);
+        if (pDiscount > 0 && (isStandardDiscount || srv.basePrice >= 50)) {
+          p = p * (1 - pDiscount);
+          wasPromo = true;
+        }
+        let nName = srv.name;
+        if (dDiscount > 0) nName += " (Dealer)";
+        else if (rDiscount > 0) nName += " (Account)";
+        if (wasPromo) nName += ` (${activePromo} -${promoDiscountPercent}%)`;
+        return { ...srv, price: p, name: nName };
+      });
+    }
+
     document.getElementById("dealerBanner").style.display = activeAccountDisc > 0 ? "block" : "none";
     if(selectedDealer) document.getElementById("activeDealerName").innerText = selectedDealer;
     else if(selectedRegularCustomer) document.getElementById("activeDealerName").innerText = selectedRegularCustomer;
@@ -2381,6 +2414,8 @@
         <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('SUV')"><div style="font-size: 50px; margin-bottom: 15px;">🚙</div><h3>SUV</h3></div>
         <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Van/Large SUV')"><div style="font-size: 50px; margin-bottom: 15px;">🚐</div><h3>Van / Large SUV</h3></div>
         <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Truck')"><div style="font-size: 50px; margin-bottom: 15px;">🛻</div><h3>Truck</h3></div>
+        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Boats')"><div style="font-size: 50px; margin-bottom: 15px;">🚤</div><h3>Boats</h3></div>
+        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('RVs')"><div style="font-size: 50px; margin-bottom: 15px;">🚍</div><h3>RVs</h3></div>
         <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Custom')"><div style="font-size: 50px; margin-bottom: 15px;">✏️</div><h3>Custom Pricing</h3></div>
         <div class="card" style="text-align:center; padding: 40px 20px; background: #fdf4ff; border: 2px dashed #f0abfc;" onclick="openPromoModal()"><div style="font-size: 50px; margin-bottom: 15px;">🎁</div><h3 style="color: #a21caf;">Discounts & Promos</h3></div>
         <div class="card" style="text-align:center; padding: 40px 20px; background: #f0fdf4; border: 2px dashed #4ade80;" onclick="selectVehicleType('Store')"><div style="font-size: 50px; margin-bottom: 15px;">🛍️</div><h3 style="color: #166534;">Store Products</h3></div>
@@ -2436,6 +2471,14 @@
         <div id="storeSubGrid" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px;"></div>
       `;
       renderStoreItems();
+    } else if (selectedVehicleType === 'Boats' || selectedVehicleType === 'RVs') {
+      backBtn.style.display = "inline-block";
+      const list = activeBoatRvServices[selectedVehicleType] || [];
+      grid.innerHTML = list.map(item => `
+        <div class="card" onclick="addBoatRvToCart('${selectedVehicleType}', ${item.id})">
+          <h3>${item.name}</h3><p>${item.desc}</p><div class="price">$${(item.price !== undefined ? item.price : item.basePrice).toFixed(2)}</div>
+        </div>
+      `).join('');
     } else {
       backBtn.style.display = "inline-block";
       grid.innerHTML = activeServices.map(item => `
@@ -2444,6 +2487,16 @@
         </div>
       `).join('');
     }
+  }
+
+  function addBoatRvToCart(cat, id) {
+    const list = activeBoatRvServices[cat] || [];
+    const item = list.find(s => s.id === id);
+    if (!item) return;
+    const labelPrefix = cat === 'Boats' ? 'Boat' : 'RV';
+    const finalPrice = item.price !== undefined ? item.price : item.basePrice;
+    cart.push({ id: item.id, name: `${labelPrefix} - ${item.name}`, price: finalPrice });
+    updateCart();
   }
 
   function addToCart(id) { const item = activeServices.find(s => s.id === id); cart.push({ id: item.id, name: `${selectedVehicleType} - ${item.name}`, price: item.prices[selectedVehicleType] }); updateCart(); }
@@ -2475,8 +2528,8 @@
     if (!subGrid) return;
     const term = (document.getElementById("storeSearchInput")?.value || "").toLowerCase().trim();
 
-    const validSizes = ["32 OZ", "1 GAL", "5 GAL", "15 GAL", "30 GAL", "55 GAL", "55 GAL RTU"];
-    const sizeOrder = { "32 OZ": 1, "1 GAL": 2, "5 GAL": 3, "15 GAL": 4, "30 GAL": 5, "55 GAL": 6, "55 GAL RTU": 7 };
+    const validSizes = ["32 OZ", "1 GAL", "3.5 GAL", "5 GAL", "15 GAL", "30 GAL", "55 GAL", "55 GAL RTU"];
+    const sizeOrder = { "32 OZ": 1, "1 GAL": 2, "3.5 GAL": 2.5, "5 GAL": 3, "15 GAL": 4, "30 GAL": 5, "55 GAL": 6, "55 GAL RTU": 7 };
 
     const groupedMap = {};
     storeProducts.forEach((item, idx) => {
