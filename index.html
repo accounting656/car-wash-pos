@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Wash POS">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#111318">
   
   <title>Premium Car Wash POS</title>
   <style>
@@ -66,20 +66,60 @@
       td, th { padding: 3px 6px !important; word-wrap: break-word !important; }
     }    
     * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
-    body { background: #f3f4f6; display: flex; height: 100vh; overflow: hidden; color: #1f2937; }
+
+    /* OPTION 2: LUXURY AUTOMOTIVE CARBON FIBER & MATTE SLATE THEME */
+    body {
+      background-color: #101318;
+      background-image:
+        radial-gradient(circle at 22% 0%, rgba(37, 99, 235, 0.12), transparent 48%),
+        radial-gradient(circle at 85% 100%, rgba(245, 158, 11, 0.06), transparent 42%),
+        linear-gradient(27deg, #151921 5px, transparent 5px),
+        linear-gradient(207deg, #151921 5px, transparent 5px),
+        linear-gradient(27deg, #1b202a 5px, transparent 5px),
+        linear-gradient(207deg, #1b202a 5px, transparent 5px),
+        linear-gradient(90deg, #13171e 10px, transparent 10px),
+        linear-gradient(#171b24 25%, #12151c 25%, #12151c 50%, transparent 50%, transparent 75%, #191e28 75%, #191e28);
+      background-position: 0 0, 0 0, 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
+      background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      color: #f8fafc;
+    }
+
+    /* Custom Dark Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
     
-    #loginOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(17,24,39,0.95), rgba(31,41,55,0.95)); backdrop-filter: blur(10px); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; }
-    #loginOverlay h1 { font-weight: 700; font-size: 28px; margin-bottom: 10px; color: #f9fafb; }
-    .numpad { display: grid; grid-template-columns: repeat(3, 90px); gap: 24px; margin-top: 10px; }
-    .num-btn { width: 90px; height: 90px; font-size: 32px; font-weight: 600; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; cursor: pointer; transition: all 0.15s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-    .num-btn:active { background: #2563eb; transform: scale(0.92); border-color: #2563eb; }
-    #pinDisplay { font-size: 60px; letter-spacing: 20px; margin: 15px 0; height: 70px; color: #60a5fa; text-shadow: 0 0 20px rgba(96,165,250,0.4); }
-    #systemStatus { margin-top: 30px; font-size: 14px; color: #9ca3af; }
+    #loginOverlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-color: #0d1015;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(37, 99, 235, 0.16), transparent 55%),
+        linear-gradient(27deg, #141820 5px, transparent 5px),
+        linear-gradient(207deg, #141820 5px, transparent 5px),
+        linear-gradient(27deg, #1a1f29 5px, transparent 5px),
+        linear-gradient(207deg, #1a1f29 5px, transparent 5px),
+        linear-gradient(90deg, #11151c 10px, transparent 10px),
+        linear-gradient(#161a23 25%, #10131a 25%, #10131a 50%, transparent 50%, transparent 75%, #181d27 75%, #181d27);
+      background-position: 0 0, 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
+      background-size: 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+      z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;
+    }
+    #loginOverlay h1 { font-weight: 800; font-size: 28px; margin-bottom: 10px; color: #f8fafc; letter-spacing: -0.5px; text-transform: uppercase; }
+    .numpad { display: grid; grid-template-columns: repeat(3, 90px); gap: 22px; margin-top: 10px; padding: 24px 28px; background: linear-gradient(160deg, rgba(31, 37, 49, 0.9), rgba(20, 24, 33, 0.92)); border: 1px solid rgba(255,255,255,0.09); border-radius: 28px; box-shadow: 0 25px 50px rgba(0,0,0,0.65); }
+    .num-btn { width: 90px; height: 90px; font-size: 32px; font-weight: 700; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(180deg, #272f3f 0%, #1c222e 100%); color: #f8fafc; cursor: pointer; transition: all 0.15s; box-shadow: 0 6px 14px rgba(0,0,0,0.35); }
+    .num-btn:active { background: #2563eb; transform: scale(0.92); border-color: #60a5fa; box-shadow: 0 0 20px rgba(37,99,235,0.5); }
+    #pinDisplay { font-size: 60px; letter-spacing: 20px; margin: 12px 0; height: 70px; color: #fbbf24; text-shadow: 0 0 24px rgba(251,191,36,0.45); }
+    #systemStatus { margin-top: 24px; font-size: 14px; color: #94a3b8; font-weight: 600; }
     
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(17,24,39,0.7); backdrop-filter: blur(5px); z-index: 9998; display: none; align-items: center; justify-content: center; }
-    .modal-box { background: white; width: 90%; max-width: 400px; border-radius: 24px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); text-align: center; }
-    .modal-box h2 { margin-bottom: 24px; font-size: 24px; color: #111827; font-weight: 800; }
-    .modal-btn { width: 100%; padding: 16px; margin-bottom: 12px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; border: 2px solid #e5e7eb; background: white; color: #374151; transition: 0.2s; }
+    /* Modals retain crisp daylight-readable interiors framed in dark gunmetal over deep blurred carbon */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 10, 16, 0.82); backdrop-filter: blur(7px); z-index: 9998; display: none; align-items: center; justify-content: center; }
+    .modal-box { background: #f8fafc; color: #111827; width: 90%; max-width: 400px; border-radius: 24px; padding: 30px; border: 2px solid #334155; box-shadow: 0 30px 60px -12px rgba(0,0,0,0.75); text-align: center; }
+    .modal-box h2 { margin-bottom: 24px; font-size: 24px; color: #0f172a; font-weight: 800; }
+    .modal-btn { width: 100%; padding: 16px; margin-bottom: 12px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; border: 2px solid #cbd5e1; background: white; color: #1e293b; transition: 0.2s; }
     .modal-btn:hover { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; }
     .modal-btn:active { transform: scale(0.98); }
     .btn-cancel { background: #fee2e2; color: #b91c1c; border: none; margin-top: 10px; }
@@ -89,78 +129,182 @@
     .clock-out-btn { background: #f59e0b; color: white; border: none; }
     .clock-out-btn:hover { background: #d97706; color: white; }
 
-    .spinner { border: 4px solid #e5e7eb; border-top: 4px solid #3b82f6; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
+    .spinner { border: 4px solid #cbd5e1; border-top: 4px solid #3b82f6; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-    .menu-section { flex: 1; padding: 30px 40px; overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
-    .cart-section { flex: 0 0 35%; max-width: 440px; min-width: 320px; background: #ffffff; margin: 14px 16px 14px 0; border-radius: 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #f3f4f6; }
+    .menu-section { flex: 1; padding: 20px 28px; overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
+    .cart-section {
+      flex: 0 0 35%; max-width: 440px; min-width: 320px;
+      background: linear-gradient(180deg, #1b202b 0%, #141821 100%);
+      margin: 16px 18px 16px 0;
+      border-radius: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
     
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
-    .header-title { font-size: 32px; font-weight: 800; color: #111827; letter-spacing: -1px; background: linear-gradient(135deg, #111827, #374151); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
-    .controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; flex-wrap: wrap; gap: 14px;
+      background: linear-gradient(180deg, rgba(32, 38, 50, 0.95) 0%, rgba(22, 26, 35, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 12px 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .header-title {
+      font-size: 30px; font-weight: 800; letter-spacing: -0.8px;
+      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+    .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     
-    .location-select { padding: 12px 16px; font-size: 15px; border-radius: 12px; border: 1px solid #e5e7eb; background: #fff; font-weight: 700; color: #111827; outline: none; cursor: pointer; transition: 0.2s; }
-    .location-select:disabled { background: #f3f4f6; color: #6b7280; cursor: not-allowed; opacity: 1; border-color: #d1d5db; }
+    .location-select {
+      padding: 10px 14px; font-size: 14px; border-radius: 11px;
+      border: 1px solid #3b82f6; background: #161b24;
+      font-weight: 700; color: #f8fafc; outline: none; cursor: pointer; transition: 0.2s;
+    }
+    .location-select:disabled {
+      background: #131720; color: #94a3b8; cursor: not-allowed; opacity: 1; border-color: #2d3748 !important;
+    }
     
-    .attendant-badge { background: #eff6ff; padding: 10px 18px; border-radius: 12px; font-weight: 600; font-size: 15px; color: #1e3a8a; display: flex; align-items: center; gap: 12px; border: 1px solid #bfdbfe; }
+    .attendant-badge {
+      background: #141821; padding: 8px 14px; border-radius: 12px;
+      font-weight: 700; font-size: 14px; color: #e2e8f0;
+      display: flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
     
-    .header-btn { border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
-    .logout-btn { background: #fee2e2; color: #b91c1c; }
-    .timeclock-btn { background: #e0e7ff; color: #4338ca; }
-    .timeclock-btn:hover { background: #c7d2fe; }
+    .header-btn { border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 700; transition: 0.2s; }
+    .header-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .logout-btn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .timeclock-btn { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border-color: rgba(99, 102, 241, 0.4); }
+    .timeclock-btn:hover { background: rgba(99, 102, 241, 0.32); }
     
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; padding-bottom: 40px; }
-    .card { background: white; border-radius: 20px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); border: 2px solid transparent; display: flex; flex-direction: column; justify-content: space-between; height: 100%; position: relative; overflow: hidden; }
-    .card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #e5e7eb; transition: 0.3s; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border-color: #bfdbfe; }
-    .card:hover::before { background: #3b82f6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 20px; padding-bottom: 40px; }
+    .card {
+      background: linear-gradient(160deg, #242b38 0%, #1a1f29 100%);
+      border-radius: 18px; padding: 22px;
+      box-shadow: 0 10px 22px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; flex-direction: column; justify-content: space-between;
+      height: 100%; position: relative; overflow: hidden;
+    }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #334155; transition: 0.25s; }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -6px rgba(0, 0, 0, 0.7), 0 0 18px rgba(59, 130, 246, 0.22);
+      border-color: #3b82f6;
+      background: linear-gradient(160deg, #2a3242 0%, #1e2430 100%);
+    }
+    .card:hover::before { background: #3b82f6; box-shadow: 0 0 12px #3b82f6; }
     .card:active { transform: scale(0.97); }
-    .card h3 { margin-bottom: 10px; color: #111827; font-size: 20px; font-weight: 700; }
-    .card p { color: #6b7280; font-size: 14px; line-height: 1.5; margin-bottom: 20px; flex-grow: 1; }
-    .card .price { display: inline-block; background: #eff6ff; color: #2563eb; padding: 6px 14px; border-radius: 20px; font-size: 18px; font-weight: 700; align-self: flex-start; }
+    .card h3 { margin-bottom: 8px; color: #f8fafc; font-size: 19px; font-weight: 800; letter-spacing: 0.2px; }
+    .card p { color: #94a3b8; font-size: 13.5px; line-height: 1.5; margin-bottom: 18px; flex-grow: 1; }
+    .card .price {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 6px 14px; border-radius: 10px;
+      font-size: 17px; font-weight: 800; align-self: flex-start;
+      letter-spacing: 0.3px;
+    }
+
+    /* Main Menu Vehicle Card Graphic Styles */
+    .veh-card { text-align: center; padding: 22px 16px !important; align-items: center; }
+    .veh-card::before { display: none; }
+    .veh-icon-wrap {
+      width: 96px; height: 68px; margin: 0 auto 12px auto;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(15, 23, 42, 0) 72%);
+      border-radius: 16px;
+    }
+    .veh-range-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      padding: 3px 11px; border-radius: 8px;
+      font-size: 12px; font-weight: 800; margin-bottom: 12px;
+    }
+    .veh-select-btn {
+      display: inline-block;
+      padding: 6px 18px; border-radius: 8px;
+      background: rgba(37, 99, 235, 0.22);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      transition: 0.2s;
+    }
+    .card:hover .veh-select-btn { background: #2563eb; color: #ffffff; border-color: #60a5fa; }
     
-    .dealer-banner { background: #fef08a; padding: 10px; border-radius: 12px; text-align: center; font-weight: 600; color: #854d0e; margin-bottom: 15px; display: none; }
-    .promo-banner { background: #ecfeff; padding: 10px; border-radius: 12px; text-align: center; font-weight: 600; color: #0e7490; margin-bottom: 20px; display: none; border: 1px solid #a5f3fc; }
+    .dealer-banner { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.5); padding: 10px 14px; border-radius: 12px; text-align: center; font-weight: 700; color: #fde68a; margin-bottom: 15px; display: none; }
+    .promo-banner { background: rgba(6, 182, 212, 0.16); padding: 10px 14px; border-radius: 12px; text-align: center; font-weight: 700; color: #67e8f9; margin-bottom: 20px; display: none; border: 1px solid rgba(34, 211, 238, 0.45); }
 
-    .cart-header { padding: 12px 20px; border-bottom: 1px solid #e5e7eb; background: #f9fafb; flex-shrink: 0; }
-    .cart-title { font-size: 18px; font-weight: 700; color: #111827; display: flex; justify-content: space-between; align-items: center; }
-    .cart-items { flex: 1 1 auto; min-height: 60px; overflow-y: auto; padding: 10px 20px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; margin-bottom: 8px; background: #f9fafb; border-radius: 12px; border: 1px solid #f3f4f6; }
-    .cart-item-name { font-weight: 600; font-size: 14px; color: #1f2937; margin-bottom: 2px; }
-    .cart-item-price { color: #6b7280; font-size: 13px; font-weight: 500; }
-    .remove-btn { color: #ef4444; border: none; background: #fee2e2; width: 28px; height: 28px; border-radius: 50%; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .cart-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 7px),
+        linear-gradient(180deg, #232a38 0%, #1b202c 100%);
+      flex-shrink: 0;
+    }
+    .cart-title { font-size: 17px; font-weight: 800; color: #f8fafc; text-transform: uppercase; letter-spacing: 0.6px; display: flex; justify-content: space-between; align-items: center; }
+    .cart-items { flex: 1 1 auto; min-height: 60px; overflow-y: auto; padding: 12px 18px; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; margin-bottom: 8px;
+      background: #222938; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cart-item-name { font-weight: 700; font-size: 13.5px; color: #f8fafc; margin-bottom: 3px; }
+    .cart-item-price { color: #fbbf24; font-size: 13px; font-weight: 800; }
+    .remove-btn { color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); background: rgba(239, 68, 68, 0.18); width: 28px; height: 28px; border-radius: 50%; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.15s; }
+    .remove-btn:hover { background: #ef4444; color: white; }
 
-    .cart-footer { padding: 10px 18px; background: white; border-top: 1px solid #e5e7eb; overflow-y: auto; max-height: 82%; flex-shrink: 0; }
-    .input-field { width: 100%; padding: 8px 12px; margin-bottom: 6px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 13px; background: #f9fafb; outline: none; transition: 0.2s; }
+    .cart-footer { padding: 12px 18px; background: #151922; border-top: 1px solid rgba(255, 255, 255, 0.09); overflow-y: auto; max-height: 82%; flex-shrink: 0; }
+    .input-field { width: 100%; padding: 8px 12px; margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #ffffff; color: #111827; outline: none; transition: 0.2s; }
+    .cart-section .input-field, .menu-section .input-field {
+      background: #202634; border: 1px solid #334155; color: #f8fafc;
+    }
+    .cart-section .input-field::placeholder, .menu-section .input-field::placeholder { color: #94a3b8; }
+    .cart-section .input-field:focus, .menu-section .input-field:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.25); }
+    .cart-section select.input-field option, .location-select option, .dealer-select option { background: #1a202c; color: #f8fafc; }
     
     .color-badges { display: flex; gap: 6px; margin-bottom: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .color-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #d1d5db; background: white; color: #374151; white-space: nowrap; }
+    .color-badge { padding: 5px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #334155; background: #202634; color: #e2e8f0; white-space: nowrap; transition: 0.15s; }
+    .color-badge:hover, .color-badge:active { border-color: #3b82f6; background: #2563eb; color: white; }
     
-    .tax-exempt-bar { display: flex; justify-content: space-between; align-items: center; background: #f3f4f6; padding: 7px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #4b5563; }
+    .tax-exempt-bar { display: flex; justify-content: space-between; align-items: center; background: #202634; border: 1px solid #334155; padding: 7px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #cbd5e1; }
     .switch { position: relative; display: inline-block; width: 42px; height: 22px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #d1d5db; transition: .3s; border-radius: 24px; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #475569; transition: .3s; border-radius: 24px; }
     .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
     input:checked + .slider { background-color: #3b82f6; }
     input:checked + .slider:before { transform: translateX(20px); }
     
     #dealerSelectContainer { display: none; margin-bottom: 6px; }
-    .dealer-select { width: 100%; padding: 8px 12px; border: 1px solid #3b82f6; border-radius: 10px; background: #eff6ff; font-size: 13px; font-weight: 600; color: #1e3a8a; outline: none; }
+    .dealer-select { width: 100%; padding: 8px 12px; border: 1px solid #3b82f6; border-radius: 10px; background: rgba(37, 99, 235, 0.16); font-size: 13px; font-weight: 700; color: #93c5fd; outline: none; }
 
-    .totals-breakdown { margin: 6px 0; padding-top: 6px; border-top: 1px dashed #d1d5db; }
-    .total-line { display: flex; justify-content: space-between; font-size: 13px; color: #6b7280; margin-bottom: 3px; font-weight: 500; }
-    .total-box { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
-    .total-label { font-size: 16px; font-weight: 700; color: #111827; }
-    .total-amount { font-size: 22px; font-weight: 800; color: #111827; }
+    .totals-breakdown { margin: 8px 0; padding-top: 8px; border-top: 1px dashed #334155; }
+    .total-line { display: flex; justify-content: space-between; font-size: 13px; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
+    #subtotalAmount, #taxAmount { color: #f8fafc; font-weight: 700; }
+    .total-box { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .total-label { font-size: 16px; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.5px; }
+    .total-amount, #grandTotal { font-size: 24px; font-weight: 900; color: #fbbf24; text-shadow: 0 0 18px rgba(251, 191, 36, 0.25); }
     
-    .submit-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 13px; font-size: 16px; border-radius: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3); }
-    .submit-btn:disabled { background: #9ca3af; box-shadow: none; cursor: not-allowed; }
-    .status-msg { margin-top: 4px; text-align: center; font-weight: 600; font-size: 12px; height: 15px; }
+    .submit-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: white; border: 1px solid rgba(110, 231, 183, 0.3); padding: 14px; font-size: 16px; border-radius: 12px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer; box-shadow: 0 10px 22px -3px rgba(16, 185, 129, 0.45); transition: 0.15s; }
+    .submit-btn:hover { filter: brightness(1.06); }
+    .submit-btn:disabled { background: #475569; border-color: transparent; color: #94a3b8; box-shadow: none; cursor: not-allowed; }
+    .status-msg { margin-top: 4px; text-align: center; font-weight: 700; font-size: 12px; height: 15px; }
 
     @media (max-width: 900px) {
         body { flex-direction: column; overflow-y: auto; }
-        .menu-section { flex: none; height: auto; overflow: visible; padding: 20px; }
-        .cart-section { flex: none; width: auto; max-width: 100%; margin: 20px; min-height: 500px; }
+        .menu-section { flex: none; height: auto; overflow: visible; padding: 16px; }
+        .cart-section { flex: none; width: auto; max-width: 100%; margin: 16px; min-height: 500px; }
         .cart-footer { max-height: none; }
     }
 </style>
@@ -825,13 +969,25 @@
   </div>
 
   <div id="searchModalOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
-    <div style="background: white; padding: 20px; border-radius: 8px; width: 600px; max-width: 90%; max-height: 80vh; overflow-y: auto; color: black;">
-      <h3 style="margin-top: 0;">Find Invoice</h3>
-      <input type="text" id="searchInput" placeholder="Search by name, order ID, vehicle, or notes..." style="width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px;">
+    <div style="background: white; padding: 20px; border-radius: 14px; width: 680px; max-width: 94%; max-height: 84vh; overflow-y: auto; color: black;">
+      <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 20px;">🖨️ Find &amp; Batch Pay Invoices</h3>
+      <input type="text" id="searchInput" placeholder="Search by customer, dealer, order ID, vehicle, or notes..." style="width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;" onkeydown="if(event.key==='Enter'){ event.preventDefault(); executeSearch(false); }">
       
-      <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-        <button onclick="executeSearch()" style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer; flex: 1;">Search</button>
-        <button onclick="closeModals()" style="padding: 10px 20px; background: #fee2e2; color: #b91c1c; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Close</button>
+      <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
+        <button onclick="executeSearch(false)" style="padding: 11px 16px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; flex: 1; font-weight: bold;">🔍 Search</button>
+        <button onclick="executeSearch(true)" style="padding: 11px 16px; background: #f59e0b; color: white; border: none; border-radius: 8px; cursor: pointer; flex: 1.2; font-weight: bold;">⏳ Show All Unpaid Pending</button>
+        <button onclick="closeModals()" style="padding: 11px 16px; background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">Close</button>
+      </div>
+
+      <!-- MULTI-SELECT BATCH PAY ACTION BAR -->
+      <div id="posBatchPayBar" style="display: none; background: #fffbeb; border: 2px solid #f59e0b; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <label style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; color: #92400e; cursor: pointer;">
+          <input type="checkbox" id="posSelectAllPendingCheck" onchange="togglePosSelectAllPending(this.checked)" style="transform: scale(1.4); cursor: pointer;">
+          Select All Pending (<span id="posBatchSelectedCount">0</span> selected)
+        </label>
+        <button id="posBatchPayActionBtn" onclick="openPosBatchPayModal()" disabled style="padding: 10px 16px; background: #9ca3af; color: white; border: none; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: not-allowed;">
+          💳 Batch Pay Selected ($0.00)
+        </button>
       </div>
    
       <div id="searchResults" style="display: flex; flex-direction: column; gap: 10px;"></div>
@@ -927,11 +1083,16 @@
 
   <div class="menu-section">
     <div class="header">
-      <div style="display: flex; gap: 15px; align-items: center;">
-        <img src="logo.png" alt="A+ Logo" style="height: 100px; border-radius: 8px; object-fit: contain;">
-        <h2 class="header-title">A+ WashOS</h2>
-        <span style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 14px; font-size: 11px; font-weight: 800;">v10.9</span>
-        <button id="backBtn" style="display:none; background: #e5e7eb; color: #374151; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s;" onclick="clearVehicleType()">⬅ Back</button>
+      <div style="display: flex; gap: 14px; align-items: center;">
+        <img src="logo.png" alt="A+ Logo" style="height: 76px; border-radius: 10px; object-fit: contain; background: rgba(255,255,255,0.04); padding: 4px; border: 1px solid rgba(255,255,255,0.08);">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <h2 class="header-title">A+ WashOS</h2>
+            <span style="background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); padding: 3px 10px; border-radius: 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.5px;">v10.9</span>
+          </div>
+          <div style="font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 2px;">● TERMINAL ONLINE • AUTOMOTIVE &amp; MARINE POS</div>
+        </div>
+        <button id="backBtn" style="display:none; background: #2563eb; color: #ffffff; border: 1px solid #60a5fa; padding: 9px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(37,99,235,0.35);" onclick="clearVehicleType()">⬅ Back</button>
       </div>
       <div class="controls">
         <select id="locationSelect" class="location-select" disabled onchange="saveTabletLocation()">
@@ -944,13 +1105,13 @@
         <div class="attendant-badge">
           👤 <span id="currentAttendantName">None</span>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button id="eodBtn" class="header-btn" style="background: #8b5cf6; color: white; display: none;" onclick="openEODModal()">📈 End of Day</button>
-            <button id="addCustomerBtn" class="header-btn" style="background: #fce7f3; color: #be185d;" onclick="document.getElementById('customerModalOverlay').style.display='flex'">👤 Add Customer</button>
-            <button class="header-btn" style="background: #e0f2fe; color: #0369a1;" onclick="window.open('dashboard.html', '_blank')">📊 Dashboard</button>
+            <button id="eodBtn" class="header-btn" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); color: white; display: none;" onclick="openEODModal()">📈 End of Day</button>
+            <button id="addCustomerBtn" class="header-btn" style="background: rgba(236, 72, 153, 0.18); color: #f472b6; border-color: rgba(236, 72, 153, 0.4);" onclick="document.getElementById('customerModalOverlay').style.display='flex'">👤 Add Customer</button>
+            <button class="header-btn" style="background: rgba(14, 165, 233, 0.18); color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);" onclick="window.open('dashboard.html', '_blank')">📊 Dashboard</button>
             <button class="header-btn timeclock-btn" onclick="openTimeclock()">🕒 Timeclock</button>
-            <button class="header-btn" style="background: #4b5563; color: white;" onclick="document.getElementById('searchModalOverlay').style.display='flex'">🖨️ Invoices</button>
+            <button class="header-btn" style="background: #27303f; color: #f8fafc; border-color: #3b475c;" onclick="document.getElementById('searchModalOverlay').style.display='flex'">🖨️ Invoices</button>
             <button class="header-btn logout-btn" onclick="logout()">Log Out</button>
-            <button class="header-btn" style="background: #f3f4f6; color: #374151;" onclick="forceAppUpdate()">🔄</button>
+            <button class="header-btn" style="background: #222938; color: #cbd5e1; border-color: #334155;" onclick="forceAppUpdate()">🔄</button>
           </div>
         </div>
       </div>
@@ -965,16 +1126,16 @@
     <div class="cart-header">
       <div class="cart-title">
         Current Ticket
-        <span style="background: #e5e7eb; padding: 4px 10px; border-radius: 12px; font-size: 13px; color: #4b5563;" id="itemCount">0 items</span>
+        <span style="background: #2d3648; border: 1px solid rgba(255,255,255,0.1); padding: 4px 11px; border-radius: 10px; font-size: 12px; color: #fbbf24; font-weight: 800; text-transform: none;" id="itemCount">0 items</span>
       </div>
     </div>
     <div class="cart-items" id="cartItems"></div>
 
     <div class="cart-footer">
       <!-- QUICK TICKET ADJUSTMENTS (DISCOUNT & ADDITIONAL WORK) -->
-      <div style="display: flex; gap: 6px; margin-bottom: 6px;">
-        <button onclick="openTicketDiscountModal()" style="flex: 1; padding: 6px; background: #fef2f2; color: #dc2626; border: 1px dashed #f87171; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">🏷️ + Discount</button>
-        <button onclick="openExtraWorkModal()" style="flex: 1; padding: 6px; background: #eff6ff; color: #2563eb; border: 1px dashed #60a5fa; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">➕ Additional Work</button>
+      <div style="display: flex; gap: 6px; margin-bottom: 7px;">
+        <button onclick="openTicketDiscountModal()" style="flex: 1; padding: 7px; background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px dashed rgba(248, 113, 113, 0.5); border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">🏷️ + Discount</button>
+        <button onclick="openExtraWorkModal()" style="flex: 1; padding: 7px; background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px dashed rgba(96, 165, 250, 0.55); border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">➕ Additional Work</button>
       </div>
 
       <div class="color-badges">
@@ -1027,11 +1188,11 @@
         <option value="Other">Other...</option>
       </select>
       <input type="text" id="vehiclePlate" class="input-field" placeholder="🚗 License Plate (e.g. ABC-123)">
-      <button onclick="stageAdditionalVehicle()" style="width: 100%; padding: 5px; margin-bottom: 6px; background: #eff6ff; color: #1d4ed8; border: 1px dashed #60a5fa; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">🚗 + Add Another Vehicle to Ticket</button>
-      <div id="stagedVehiclesBadge" style="display: none; margin-bottom: 6px; padding: 5px 8px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; font-size: 11px; font-weight: 700; color: #166534;"></div>
+      <button onclick="stageAdditionalVehicle()" style="width: 100%; padding: 6px; margin-bottom: 6px; background: rgba(37, 99, 235, 0.15); color: #93c5fd; border: 1px dashed rgba(96, 165, 250, 0.5); border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">🚗 + Add Another Vehicle to Ticket</button>
+      <div id="stagedVehiclesBadge" style="display: none; margin-bottom: 6px; padding: 6px 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 8px; font-size: 11px; font-weight: 700; color: #a7f3d0;"></div>
 
       <!-- REGULAR / COMMERCIAL ACCOUNT SELECTOR (NON-TAX-EXEMPT) -->
-      <select id="regularCustomerSelect" class="input-field" style="cursor: pointer; background: #f0fdf4; border-color: #86efac; color: #166534; font-weight: 700;" onchange="handleRegularCustomerChange()">
+      <select id="regularCustomerSelect" class="input-field" style="cursor: pointer; background: rgba(16, 185, 129, 0.13); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; font-weight: 700;" onchange="handleRegularCustomerChange()">
         <option value="">📇 -- Regular / Commercial Account (Optional) --</option>
       </select>
 
@@ -1123,6 +1284,7 @@
   let currentSearchResults = [];
   let pendingPayOrderId = "";
   let pendingPayTransaction = null;
+  let pendingPayBatchList = [];
   let stagedVehiclesList = [];
   let currentFleetAccount = null;
   let currentFleetHistory = [];
@@ -1160,11 +1322,15 @@
     return `<svg viewBox="0 0 ${x} 36" style="width: 2.55in; height: 0.42in; display: block; margin: 3px auto;">${rects}</svg>`;
   }
 
-  async function executeSearch() {
-    const term = document.getElementById("searchInput").value;
-    if (!term) return;
+  async function executeSearch(pendingOnlyMode = false) {
+    const term = document.getElementById("searchInput").value.trim();
+    if (!term && !pendingOnlyMode) {
+      return alert("Enter a search term, or tap '⏳ Show All Unpaid Pending' to view all open bills.");
+    }
 
     const resultsDiv = document.getElementById("searchResults");
+    const batchBar = document.getElementById("posBatchPayBar");
+    if (batchBar) batchBar.style.display = "none";
     resultsDiv.innerHTML = "<p>Searching database...</p>";
 
     try {
@@ -1176,7 +1342,8 @@
         body: JSON.stringify({
           recordType: "search_transactions",
           location: activeLocation,
-          searchTerm: term
+          searchTerm: term,
+          pendingOnly: pendingOnlyMode
         })
       });
       
@@ -1184,29 +1351,45 @@
       
       if (result.status === "success" && result.data.length > 0) {
         currentSearchResults = result.data;
+        const hasPendingRows = currentSearchResults.some(t => t.paymentType === 'Pending');
+        if (batchBar) {
+          batchBar.style.display = hasPendingRows ? "flex" : "none";
+          const allChk = document.getElementById("posSelectAllPendingCheck");
+          if (allChk) allChk.checked = false;
+        }
+
         resultsDiv.innerHTML = currentSearchResults.map((t, index) => {
           const isPending = t.paymentType === 'Pending';
           const statusColor = isPending ? '#ef4444' : '#6b7280';
           const fw = isPending ? 'bold' : 'normal';
+          const dealerTag = (t.exemptDealer && t.exemptDealer !== "N/A") ? `<small style="color: #4f46e5; font-weight: 800;">🏢 ${t.exemptDealer.split(" (")[0]}</small><br>` : '';
           const noteLine = t.notes ? `<small style="color: #b45309; font-weight: 700;">📝 Notes: ${t.notes}</small><br>` : '';
+          const checkboxHtml = isPending
+            ? `<input type="checkbox" class="pos-pending-chk" data-idx="${index}" onchange="updatePosBatchSelection()" style="transform: scale(1.6); margin-right: 12px; cursor: pointer;">`
+            : '';
 
           return `
-          <div style="padding: 15px; border: 1px solid #e5e7eb; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; background: #f9fafb;">
-            <div>
-              <strong style="font-size: 16px;">${t.vehicle}</strong><br>
-              <small style="color: #6b7280;">${new Date(t.date).toLocaleDateString()} | ${t.services}</small><br>
-              ${noteLine}
-              <small style="color: ${statusColor}; font-weight: ${fw};">Total: ${t.total} (${t.paymentType})</small>
+          <div style="padding: 14px; border: 1px solid ${isPending ? '#fcd34d' : '#e5e7eb'}; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; background: ${isPending ? '#fffbeb' : '#f9fafb'}; gap: 10px;">
+            <div style="display: flex; align-items: center; flex: 1;">
+              ${checkboxHtml}
+              <div>
+                <strong style="font-size: 16px;">${t.vehicle}</strong> <small style="color:#6b7280; font-weight:700;">(${t.orderId})</small><br>
+                ${dealerTag}
+                <small style="color: #6b7280;">${new Date(t.date).toLocaleDateString()} | ${t.services}</small><br>
+                ${noteLine}
+                <small style="color: ${statusColor}; font-weight: ${fw};">Total: ${t.total} (${t.paymentType})</small>
+              </div>
             </div>
             <div style="display: flex; gap: 8px;">
-              ${isPending ? `<button onclick="promptPayPending('${t.orderId}', '${t.total}')" style="padding: 10px 15px; background: #f59e0b; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Pay Bill</button>` : ''}
-              <button onclick="printInvoice(currentSearchResults[${index}])" style="padding: 10px 15px; background: #10b981; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Print PDF</button>
+              ${isPending ? `<button onclick="promptPayPending('${t.orderId}', '${t.total}')" style="padding: 10px 14px; background: #f59e0b; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Pay Bill</button>` : ''}
+              <button onclick="printInvoice(currentSearchResults[${index}])" style="padding: 10px 14px; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Print PDF</button>
             </div>
           </div>
           `;
         }).join('');
+        updatePosBatchSelection();
       } else {
-        resultsDiv.innerHTML = "<p>No transactions found. Try another search term.</p>";
+        resultsDiv.innerHTML = "<p>No matching invoices found.</p>";
       }
     } catch (err) {
       resultsDiv.innerHTML = "<p>Error searching. Please try again.</p>";
@@ -1214,7 +1397,62 @@
     }
   }
 
+  function togglePosSelectAllPending(isChecked) {
+    document.querySelectorAll('.pos-pending-chk').forEach(cb => { cb.checked = isChecked; });
+    updatePosBatchSelection();
+  }
+
+  function updatePosBatchSelection() {
+    const checkedBoxes = Array.from(document.querySelectorAll('.pos-pending-chk:checked'));
+    let totalSum = 0;
+    checkedBoxes.forEach(cb => {
+      const t = currentSearchResults[parseInt(cb.getAttribute('data-idx'))];
+      if (t) totalSum += (parseFloat(String(t.total).replace(/[^0-9.-]+/g, "")) || 0);
+    });
+
+    const cntEl = document.getElementById("posBatchSelectedCount");
+    if (cntEl) cntEl.innerText = checkedBoxes.length;
+
+    const btn = document.getElementById("posBatchPayActionBtn");
+    if (btn) {
+      if (checkedBoxes.length > 0) {
+        btn.disabled = false;
+        btn.style.background = "#16a34a";
+        btn.style.cursor = "pointer";
+        btn.innerText = `💳 Batch Pay ${checkedBoxes.length} Bill${checkedBoxes.length > 1 ? 's' : ''} ($${totalSum.toFixed(2)})`;
+      } else {
+        btn.disabled = true;
+        btn.style.background = "#9ca3af";
+        btn.style.cursor = "not-allowed";
+        btn.innerText = `💳 Batch Pay Selected ($0.00)`;
+      }
+    }
+  }
+
+  function openPosBatchPayModal() {
+    const checkedBoxes = Array.from(document.querySelectorAll('.pos-pending-chk:checked'));
+    if (checkedBoxes.length === 0) return alert("Select at least one pending invoice first.");
+
+    const selectedTxns = checkedBoxes.map(cb => currentSearchResults[parseInt(cb.getAttribute('data-idx'))]).filter(Boolean);
+    if (selectedTxns.length === 1) {
+      return promptPayPending(selectedTxns[0].orderId, selectedTxns[0].total);
+    }
+
+    pendingPayBatchList = selectedTxns;
+    pendingPayOrderId = selectedTxns.map(t => t.orderId).join(", ");
+    pendingPayTransaction = null;
+
+    const totalCombined = selectedTxns.reduce((sum, t) => sum + (parseFloat(String(t.total).replace(/[^0-9.-]+/g, "")) || 0), 0);
+    document.getElementById("pendingOrderIdDisplay").innerText = `${selectedTxns.length} Invoices (${selectedTxns.map(t => t.orderId).join(", ")})`;
+    document.getElementById("pendingTotalDisplay").innerText = `$${totalCombined.toFixed(2)}`;
+    const manualCheck = document.getElementById("pendingManualEntryCheck");
+    if (manualCheck) manualCheck.checked = false;
+    document.getElementById("searchModalOverlay").style.display = "none";
+    document.getElementById("payPendingModalOverlay").style.display = "flex";
+  }
+
   function promptPayPending(orderId, totalAmount) {
+    pendingPayBatchList = [];
     pendingPayOrderId = orderId;
     pendingPayTransaction = currentSearchResults.find(t => t.orderId === orderId) || null;
     document.getElementById("pendingOrderIdDisplay").innerText = orderId;
@@ -1227,50 +1465,79 @@
 
   async function submitPendingPayment(method) {
     const location = document.getElementById("locationSelect").value;
+    const isBatch = Array.isArray(pendingPayBatchList) && pendingPayBatchList.length > 1;
+    const activeList = isBatch ? pendingPayBatchList : (pendingPayTransaction ? [pendingPayTransaction] : []);
     const btn = event.target;
     const originalText = btn.innerText;
     btn.innerText = "⏳ Processing...";
     btn.disabled = true;
 
     let squareTip = 0;
+    let combinedTotal = 0;
+    let combinedSub = 0;
+    let combinedTax = 0;
+
+    if (activeList.length > 0) {
+      activeList.forEach(t => {
+        const tTot = parseFloat(String(t.total).replace(/[^0-9.-]+/g, "")) || 0;
+        const tSub = parseFloat(String(t.subtotal).replace(/[^0-9.-]+/g, "")) || tTot;
+        const tTax = parseFloat(String(t.tax).replace(/[^0-9.-]+/g, "")) || 0;
+        combinedTotal += tTot;
+        combinedSub += tSub;
+        combinedTax += tTax;
+      });
+    } else {
+      combinedTotal = parseFloat(document.getElementById("pendingTotalDisplay").innerText.replace(/[^0-9.-]+/g, "")) || 0;
+      combinedSub = combinedTotal;
+      combinedTax = 0;
+    }
+
+    combinedTotal = +combinedTotal.toFixed(2);
+    combinedSub = +combinedSub.toFixed(2);
+    combinedTax = +combinedTax.toFixed(2);
+
+    const ccFee = (method === "Credit Card" && combinedTotal > 0)
+      ? Math.ceil((((combinedTotal * 0.0275) + 0.15) / 0.9725) * 100) / 100
+      : 0;
+    const batchId = isBatch ? ("BATCH-" + Math.floor(100000 + Math.random() * 900000)) : "";
 
     if (method === "Credit Card") {
-      const cleanTotal = pendingPayTransaction 
-        ? (parseFloat(String(pendingPayTransaction.total).replace(/[^0-9.-]+/g, "")) || 0)
-        : (parseFloat(document.getElementById("pendingTotalDisplay").innerText.replace(/[^0-9.-]+/g, "")) || 0);
-      const cleanSub = pendingPayTransaction
-        ? (parseFloat(String(pendingPayTransaction.subtotal).replace(/[^0-9.-]+/g, "")) || cleanTotal)
-        : cleanTotal;
-      const cleanTax = pendingPayTransaction
-        ? (parseFloat(String(pendingPayTransaction.tax).replace(/[^0-9.-]+/g, "")) || 0)
-        : 0;
-
-      if (cleanTotal <= 0) {
+      if (combinedTotal <= 0) {
         alert("Invalid invoice total for Square checkout.");
         btn.innerText = originalText;
         btn.disabled = false;
         return;
       }
 
-      let ccFee = Math.ceil((((cleanTotal * 0.0275) + 0.15) / 0.9725) * 100) / 100;
-
       document.getElementById("payPendingModalOverlay").style.display = "none";
       document.getElementById("squareModalOverlay").style.display = "flex";
 
       try {
+        const sqPayload = isBatch ? {
+          recordType: "square_checkout",
+          location: location,
+          isBatchPendingPay: true,
+          batchId: batchId,
+          batchInvoices: activeList.map(t => ({ location: t.location || location, orderId: t.orderId })),
+          subtotal: combinedSub,
+          taxAmount: combinedTax,
+          ccFee: ccFee,
+          isManualEntry: document.getElementById("pendingManualEntryCheck").checked
+        } : {
+          recordType: "square_checkout",
+          location: location,
+          orderId: pendingPayOrderId,
+          isPendingPay: true,
+          subtotal: combinedSub,
+          taxAmount: combinedTax,
+          ccFee: ccFee,
+          isManualEntry: document.getElementById("pendingManualEntryCheck").checked
+        };
+
         let sqRes = await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({
-            recordType: "square_checkout",
-            location: location,
-            orderId: pendingPayOrderId,
-            isPendingPay: true,
-            subtotal: cleanSub,
-            taxAmount: cleanTax,
-            ccFee: ccFee,
-            isManualEntry: document.getElementById("pendingManualEntryCheck").checked
-          })
+          body: JSON.stringify(sqPayload)
         });
 
         let sqResult = await sqRes.json();
@@ -1323,40 +1590,71 @@
     }
 
     try {
+      const dbPayload = isBatch ? {
+        recordType: "pay_batch_pending_invoices",
+        invoices: activeList.map(t => ({ location: t.location || location, orderId: t.orderId })),
+        newPaymentType: method,
+        totalCcFee: ccFee,
+        tipAmount: squareTip,
+        batchId: batchId
+      } : {
+        recordType: "pay_pending_invoice",
+        location: location,
+        orderId: pendingPayOrderId,
+        newPaymentType: method,
+        tipAmount: squareTip
+      };
+
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({
-          recordType: "pay_pending_invoice",
-          location: location,
-          orderId: pendingPayOrderId,
-          newPaymentType: method,
-          tipAmount: squareTip
-        })
+        body: JSON.stringify(dbPayload)
       });
       const result = await response.json();
       
       if (result.status === "success") {
-        const paidTxn = pendingPayTransaction ? { ...pendingPayTransaction } : {
-          location: location,
-          date: new Date().toISOString(),
-          orderId: pendingPayOrderId,
-          vehicle: "N/A",
-          services: "Pending Invoice Payment",
-          subtotal: document.getElementById("pendingTotalDisplay").innerText,
-          tax: "$0.00",
-          total: document.getElementById("pendingTotalDisplay").innerText,
-          notes: ""
-        };
+        let paidTxn;
+        if (isBatch) {
+          const allOrderIds = activeList.map(t => t.orderId).join(", ");
+          const allVehicles = activeList.map(t => `${t.vehicle} (${t.orderId})`).join(" + ");
+          const allServices = activeList.map(t => `[${new Date(t.date).toLocaleDateString()} • ${t.orderId}] ${t.vehicle}: ${t.services} (${t.total})`).join(" | ");
+          const firstDealer = activeList.find(t => t.exemptDealer && t.exemptDealer !== "N/A")?.exemptDealer || "";
+          const combinedNotes = Array.from(new Set(activeList.map(t => t.notes).filter(Boolean))).join(" | ");
 
-        if (method === "Credit Card") {
-          const cleanOrigTotal = parseFloat(String(paidTxn.total).replace(/[^0-9.-]+/g, "")) || 0;
-          const ccFee = cleanOrigTotal > 0 ? Math.ceil((((cleanOrigTotal * 0.0275) + 0.15) / 0.9725) * 100) / 100 : 0;
-          paidTxn.total = `$${(cleanOrigTotal + ccFee).toFixed(2)} (incl. $${ccFee.toFixed(2)} CC Fee)`;
+          paidTxn = {
+            location: location,
+            date: new Date().toISOString(),
+            orderId: `BATCH PAID (${activeList.length} Bills): ${allOrderIds}`,
+            vehicle: allVehicles,
+            services: allServices,
+            subtotal: `$${combinedSub.toFixed(2)}`,
+            tax: `$${combinedTax.toFixed(2)}`,
+            total: method === "Credit Card"
+              ? `$${(combinedTotal + ccFee).toFixed(2)} (incl. $${ccFee.toFixed(2)} CC Fee)`
+              : `$${combinedTotal.toFixed(2)}`,
+            exemptDealer: firstDealer,
+            notes: combinedNotes
+          };
+        } else {
+          paidTxn = pendingPayTransaction ? { ...pendingPayTransaction } : {
+            location: location,
+            date: new Date().toISOString(),
+            orderId: pendingPayOrderId,
+            vehicle: "N/A",
+            services: "Pending Invoice Payment",
+            subtotal: `$${combinedSub.toFixed(2)}`,
+            tax: `$${combinedTax.toFixed(2)}`,
+            total: `$${combinedTotal.toFixed(2)}`,
+            notes: ""
+          };
+          if (method === "Credit Card") {
+            paidTxn.total = `$${(combinedTotal + ccFee).toFixed(2)} (incl. $${ccFee.toFixed(2)} CC Fee)`;
+          }
         }
 
         paidTxn.paymentType = `${method} (Paid ${new Date().toLocaleDateString()})`;
         paidTxn.paymentMethod = paidTxn.paymentType;
+        pendingPayBatchList = [];
 
         closeModals();
         printInvoice(paidTxn);
@@ -1987,12 +2285,12 @@
           document.getElementById("eodBtn").style.display = "block"; 
         } else if (result.role === "Manager") {
           document.getElementById("locationSelect").disabled = true;
-          document.getElementById("locationSelect").style.borderColor = "#e5e7eb";
+          document.getElementById("locationSelect").style.borderColor = "#2d3748";
           document.getElementById("locationSelect").style.borderWidth = "1px";
           document.getElementById("eodBtn").style.display = "block"; 
         } else {
           document.getElementById("locationSelect").disabled = true;
-          document.getElementById("locationSelect").style.borderColor = "#e5e7eb";
+          document.getElementById("locationSelect").style.borderColor = "#2d3748";
           document.getElementById("locationSelect").style.borderWidth = "1px";
           document.getElementById("eodBtn").style.display = "none"; 
         }
@@ -2023,7 +2321,7 @@
     renderStagedVehicles();
     selectedVehicleType = null;
     document.getElementById("locationSelect").disabled = true;
-    document.getElementById("locationSelect").style.borderColor = "#e5e7eb";
+    document.getElementById("locationSelect").style.borderColor = "#2d3748";
     document.getElementById("locationSelect").style.borderWidth = "1px";
     document.getElementById("eodBtn").style.display = "none";
     resetToRetail(); 
@@ -2067,8 +2365,8 @@
       return;
     }
     badge.style.display = "block";
-    badge.innerHTML = `<div style="margin-bottom:3px; color:#15803d;">🚗 Multi-Car Ticket (${stagedVehiclesList.length} saved + current):</div>` +
-      stagedVehiclesList.map((v, i) => `<span style="display:inline-block; background:white; border:1px solid #86efac; padding:2px 6px; border-radius:6px; margin-right:4px; margin-bottom:3px;">#${i+1}: ${v} <strong onclick="removeStagedVehicle(${i})" style="color:#dc2626; cursor:pointer; margin-left:3px;">×</strong></span>`).join('');
+    badge.innerHTML = `<div style="margin-bottom:4px; color:#6ee7b7;">🚗 Multi-Car Ticket (${stagedVehiclesList.length} saved + current):</div>` +
+      stagedVehiclesList.map((v, i) => `<span style="display:inline-block; background:#1e293b; color:#f8fafc; border:1px solid rgba(52,211,153,0.45); padding:2px 7px; border-radius:6px; margin-right:4px; margin-bottom:3px;">#${i+1}: ${v} <strong onclick="removeStagedVehicle(${i})" style="color:#f87171; cursor:pointer; margin-left:3px;">×</strong></span>`).join('');
   }
 
   function getCombinedVehiclesString() {
@@ -2120,6 +2418,8 @@
     
     const searchResults = document.getElementById("searchResults");
     if (searchResults) searchResults.innerHTML = "";
+    const batchBar = document.getElementById("posBatchPayBar");
+    if (batchBar) batchBar.style.display = "none";
   }
 
   async function logTimeclock(actionType) {
@@ -2224,8 +2524,8 @@
   function removeCustomer() {
     activeCustomer = null;
     document.getElementById("addCustomerBtn").innerText = "👤 Add Customer";
-    document.getElementById("addCustomerBtn").style.background = "#fce7f3";
-    document.getElementById("addCustomerBtn").style.color = "#be185d";
+    document.getElementById("addCustomerBtn").style.background = "rgba(236, 72, 153, 0.18)";
+    document.getElementById("addCustomerBtn").style.color = "#f472b6";
     
     document.getElementById("customerPhone").value = "";
     document.getElementById("customerName").value = "";
@@ -2410,47 +2710,182 @@
     if (!selectedVehicleType) {
       backBtn.style.display = "none";
       grid.innerHTML = `
-        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Car')"><div style="font-size: 50px; margin-bottom: 15px;">🚗</div><h3>Car</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('SUV')"><div style="font-size: 50px; margin-bottom: 15px;">🚙</div><h3>SUV</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Van/Large SUV')"><div style="font-size: 50px; margin-bottom: 15px;">🚐</div><h3>Van / Large SUV</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Truck')"><div style="font-size: 50px; margin-bottom: 15px;">🛻</div><h3>Truck</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Boats')"><div style="font-size: 50px; margin-bottom: 15px;">🚤</div><h3>Boats</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('RVs')"><div style="font-size: 50px; margin-bottom: 15px;">🚍</div><h3>RVs</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px;" onclick="selectVehicleType('Custom')"><div style="font-size: 50px; margin-bottom: 15px;">✏️</div><h3>Custom Pricing</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px; background: #fdf4ff; border: 2px dashed #f0abfc;" onclick="openPromoModal()"><div style="font-size: 50px; margin-bottom: 15px;">🎁</div><h3 style="color: #a21caf;">Discounts & Promos</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px; background: #f0fdf4; border: 2px dashed #4ade80;" onclick="selectVehicleType('Store')"><div style="font-size: 50px; margin-bottom: 15px;">🛍️</div><h3 style="color: #166534;">Store Products</h3></div>
-        <div class="card" style="text-align:center; padding: 40px 20px; background: #fffbeb; border: 2px dashed #f59e0b;" onclick="addGiftCard()"><div style="font-size: 50px; margin-bottom: 15px;">💳</div><h3 style="color: #b45309;">Sell Gift Card</h3></div>
+        <div class="card veh-card" onclick="selectVehicleType('Car')">
+          <div class="veh-icon-wrap">
+            <svg viewBox="0 0 100 56" width="84" height="48" fill="none">
+              <path d="M12 36 L20 22 C23 17 28 15 36 15 L64 15 C72 15 78 18 82 23 L90 34 C92 36 93 39 92 42 L8 42 C7 39 9 37 12 36 Z" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+              <path d="M27 23 L36 17 L62 17 L74 24 L27 24 Z" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <circle cx="25" cy="42" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="25" cy="42" r="3" fill="#fbbf24"/>
+              <circle cx="75" cy="42" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="75" cy="42" r="3" fill="#fbbf24"/>
+              <rect x="85" y="33" width="5" height="3" rx="1.5" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <h3>CAR</h3>
+          <div class="veh-range-pill">$15 – $240</div>
+          <div class="veh-select-btn">Select</div>
+        </div>
+
+        <div class="card veh-card" onclick="selectVehicleType('SUV')">
+          <div class="veh-icon-wrap">
+            <svg viewBox="0 0 100 56" width="84" height="48" fill="none">
+              <path d="M10 38 L15 20 C17 15 22 13 30 13 L66 13 C73 13 78 16 82 22 L91 28 C93 30 94 34 93 42 L8 42 Z" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+              <path d="M21 22 L28 15 L65 15 L75 22 Z" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <circle cx="24" cy="42" r="8.5" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="42" r="3.2" fill="#fbbf24"/>
+              <circle cx="76" cy="42" r="8.5" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="76" cy="42" r="3.2" fill="#fbbf24"/>
+              <rect x="87" y="31" width="5" height="3.5" rx="1.5" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <h3>SUV</h3>
+          <div class="veh-range-pill">$20 – $260</div>
+          <div class="veh-select-btn">Select</div>
+        </div>
+
+        <div class="card veh-card" onclick="selectVehicleType('Van/Large SUV')">
+          <div class="veh-icon-wrap">
+            <svg viewBox="0 0 100 56" width="84" height="48" fill="none">
+              <path d="M8 42 L10 16 C11 12 15 10 21 10 L72 10 C78 10 83 14 87 22 L93 31 L93 42 Z" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+              <rect x="16" y="14" width="22" height="9" rx="2" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <rect x="42" y="14" width="22" height="9" rx="2" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <path d="M68 14 L76 14 L83 23 L68 23 Z" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <circle cx="24" cy="42" r="8.5" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="42" r="3.2" fill="#fbbf24"/>
+              <circle cx="76" cy="42" r="8.5" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="76" cy="42" r="3.2" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <h3>VAN / LARGE SUV</h3>
+          <div class="veh-range-pill">$25 – $280</div>
+          <div class="veh-select-btn">Select</div>
+        </div>
+
+        <div class="card veh-card" onclick="selectVehicleType('Truck')">
+          <div class="veh-icon-wrap">
+            <svg viewBox="0 0 100 56" width="84" height="48" fill="none">
+              <path d="M7 27 L36 27 L36 14 C36 12 38 11 41 11 L66 11 C71 11 75 14 79 21 L92 25 C94 26 95 29 95 41 L7 41 Z" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+              <path d="M42 14 L65 14 L73 22 L42 22 Z" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <circle cx="24" cy="42" r="8.5" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="42" r="3.2" fill="#fbbf24"/>
+              <circle cx="77" cy="42" r="8.5" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="77" cy="42" r="3.2" fill="#fbbf24"/>
+              <rect x="89" y="29" width="5" height="3.5" rx="1.5" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <h3>TRUCK</h3>
+          <div class="veh-range-pill">$30 – $350</div>
+          <div class="veh-select-btn">Select</div>
+        </div>
+
+        <div class="card veh-card" onclick="selectVehicleType('Boats')">
+          <div class="veh-icon-wrap">
+            <svg viewBox="0 0 100 56" width="84" height="48" fill="none">
+              <path d="M8 31 L92 26 L80 41 L16 41 Z" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+              <path d="M32 29 L42 18 L66 18 L73 27 Z" fill="#0f172a" stroke="#93c5fd" stroke-width="1.5"/>
+              <path d="M18 35 L82 32" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M10 46 Q25 42 40 46 T70 46 T92 46" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>BOATS</h3>
+          <div class="veh-range-pill">$250 – $500</div>
+          <div class="veh-select-btn">Select</div>
+        </div>
+
+        <div class="card veh-card" onclick="selectVehicleType('RVs')">
+          <div class="veh-icon-wrap">
+            <svg viewBox="0 0 100 56" width="84" height="48" fill="none">
+              <path d="M8 12 C8 9 10 8 13 8 L74 8 C80 8 84 12 88 21 L93 30 L93 41 L8 41 Z" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+              <path d="M12 27 L76 27" stroke="#fbbf24" stroke-width="2.5"/>
+              <path d="M12 31 L70 31" stroke="#3b82f6" stroke-width="2"/>
+              <rect x="16" y="13" width="16" height="9" rx="2" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <rect x="38" y="13" width="18" height="9" rx="2" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <path d="M72 13 L81 13 L86 22 L72 22 Z" fill="#0f172a" stroke="#93c5fd" stroke-width="1.2"/>
+              <circle cx="25" cy="42" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="25" cy="42" r="3" fill="#fbbf24"/>
+              <circle cx="76" cy="42" r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/><circle cx="76" cy="42" r="3" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <h3>RVs</h3>
+          <div class="veh-range-pill">$300 – $500</div>
+          <div class="veh-select-btn">Select</div>
+        </div>
+
+        <div class="card veh-card" onclick="selectVehicleType('Custom')">
+          <div class="veh-icon-wrap">
+            <svg viewBox="0 0 64 56" width="64" height="48" fill="none">
+              <rect x="10" y="8" width="44" height="40" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+              <path d="M23 36 L26 27 L39 14 L45 20 L32 33 Z" fill="#2563eb" stroke="#fbbf24" stroke-width="1.8"/>
+              <line x1="20" y1="41" x2="44" y2="41" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>CUSTOM PRICING</h3>
+          <div class="veh-range-pill" style="color: #93c5fd; border-color: rgba(96,165,250,0.4); background: rgba(37,99,235,0.14);">Specialty &amp; Fleet</div>
+          <div class="veh-select-btn">Open</div>
+        </div>
+
+        <div class="card veh-card" style="background: linear-gradient(160deg, #2a1f3d 0%, #191424 100%); border: 1px dashed rgba(216, 180, 254, 0.45);" onclick="openPromoModal()">
+          <div class="veh-icon-wrap" style="background: radial-gradient(circle, rgba(192, 132, 252, 0.25) 0%, transparent 72%);">
+            <svg viewBox="0 0 64 56" width="64" height="48" fill="none">
+              <path d="M12 24 L32 8 L52 24 L52 46 L12 46 Z" fill="#581c87" stroke="#e879f9" stroke-width="2"/>
+              <circle cx="25" cy="26" r="3" fill="#fbbf24"/>
+              <circle cx="39" cy="38" r="3" fill="#fbbf24"/>
+              <line x1="39" y1="24" x2="25" y2="40" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 style="color: #f0abfc;">DISCOUNTS &amp; PROMOS</h3>
+          <div class="veh-range-pill" style="color: #e879f9; border-color: rgba(232,121,249,0.4); background: rgba(192,132,252,0.14);">Military • Seasonal</div>
+          <div class="veh-select-btn" style="color: #f0abfc; border-color: rgba(232,121,249,0.5); background: rgba(168,85,247,0.2);">Apply</div>
+        </div>
+
+        <div class="card veh-card" style="background: linear-gradient(160deg, #162c25 0%, #121f1b 100%); border: 1px dashed rgba(74, 222, 128, 0.45);" onclick="selectVehicleType('Store')">
+          <div class="veh-icon-wrap" style="background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 72%);">
+            <svg viewBox="0 0 64 56" width="64" height="48" fill="none">
+              <path d="M22 12 L34 12 L34 17 L30 21 L36 27 L36 47 L20 47 L20 27 L24 21 L22 17 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="1.8"/>
+              <path d="M18 12 L36 12 L40 16" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="33" y="34" width="17" height="13" rx="3" fill="#10b981" stroke="#6ee7b7" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <h3 style="color: #6ee7b7;">STORE PRODUCTS</h3>
+          <div class="veh-range-pill" style="color: #6ee7b7; border-color: rgba(74,222,128,0.4); background: rgba(16,185,129,0.15);">Supplies &amp; Chemicals</div>
+          <div class="veh-select-btn" style="color: #6ee7b7; border-color: rgba(52,211,153,0.5); background: rgba(16,185,129,0.2);">Browse</div>
+        </div>
+
+        <div class="card veh-card" style="background: linear-gradient(160deg, #312514 0%, #1d170e 100%); border: 1px dashed rgba(251, 191, 36, 0.5);" onclick="addGiftCard()">
+          <div class="veh-icon-wrap" style="background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 72%);">
+            <svg viewBox="0 0 68 56" width="68" height="48" fill="none">
+              <rect x="8" y="12" width="52" height="33" rx="6" transform="rotate(-6 34 28)" fill="#1d4ed8" stroke="#fbbf24" stroke-width="2.2"/>
+              <line x1="10" y1="24" x2="58" y2="19" stroke="#fbbf24" stroke-width="3.5"/>
+              <circle cx="24" cy="23" r="4.5" stroke="#fbbf24" stroke-width="2" fill="#0f172a"/>
+            </svg>
+          </div>
+          <h3 style="color: #fbbf24;">SELL GIFT CARD</h3>
+          <div class="veh-range-pill">Load / Activate</div>
+          <div class="veh-select-btn" style="color: #fbbf24; border-color: rgba(251,191,36,0.55); background: rgba(245,158,11,0.2);">Activate</div>
+        </div>
       `;
     } else if (selectedVehicleType === 'Custom') {
       backBtn.style.display = "inline-block";
       const isColumbus = document.getElementById("locationSelect").value === "Location 2 - Columbus";
       const columbusFleetSection = isColumbus ? `
-        <div style="background: #eef2ff; border: 2px solid #6366f1; padding: 20px; border-radius: 16px; margin-bottom: 24px; text-align: center;">
-          <div style="font-size: 12px; font-weight: 800; color: #4338ca; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">📍 Columbus Exclusive • Prepaid Fleet Account</div>
-          <h3 style="margin-bottom: 6px; font-size: 22px; color: #1e1b4b;">🎟️ Deane's LLC (Deane Perez • 518-892-5616)</h3>
-          <p style="color: #4b5563; font-size: 14px; margin-bottom: 14px;">Enter the vehicle's Make, Color & License Plate on the right, then tap below to redeem a prepaid $25 Regular Service wash credit, print a 50-wash statement, or reload 50 washes.</p>
-          <button onclick="openFleetModal(false)" style="width: 100%; max-width: 440px; padding: 16px; background: #4f46e5; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 10px rgba(79,70,229,0.3);">
+        <div style="background: linear-gradient(160deg, #1e243b 0%, #161a2c 100%); border: 2px solid #6366f1; padding: 20px; border-radius: 16px; margin-bottom: 24px; text-align: center;">
+          <div style="font-size: 12px; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px;">📍 Columbus Exclusive • Prepaid Fleet Account</div>
+          <h3 style="margin-bottom: 6px; font-size: 22px; color: #f8fafc;">🎟️ Deane's LLC (Deane Perez • 518-892-5616)</h3>
+          <p style="color: #cbd5e1; font-size: 14px; margin-bottom: 14px;">Enter the vehicle's Make, Color &amp; License Plate on the right, then tap below to redeem a prepaid $25 Regular Service wash credit, print a 50-wash statement, or reload 50 washes.</p>
+          <button onclick="openFleetModal(false)" style="width: 100%; max-width: 440px; padding: 16px; background: linear-gradient(135deg, #4f46e5, #4338ca); color: white; border: 1px solid #818cf8; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(79,70,229,0.4);">
             🎟️ Open Deane's LLC Fleet Account (Redeem / Statement / Reload)
           </button>
         </div>
       ` : "";
 
       grid.innerHTML = `
-        <div style="grid-column: 1 / -1; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: center;">
+        <div style="grid-column: 1 / -1; background: linear-gradient(160deg, #222836 0%, #181c26 100%); border: 1px solid rgba(255,255,255,0.1); padding: 30px; border-radius: 20px; box-shadow: 0 16px 32px rgba(0,0,0,0.55); text-align: center;">
           ${columbusFleetSection}
-          <div style="background: #fef2f2; border: 2px solid #f87171; color: #991b1b; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; text-align: left; font-size: 14px; line-height: 1.5;">
-            <strong style="font-size: 15px;">⚠️ STOP! DO NOT USE FOR REGULAR CARS, SUVs, VANS, OR TRUCKS:</strong><br>
+          <div style="background: rgba(127, 29, 29, 0.35); border: 2px solid #ef4444; color: #fecaca; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; text-align: left; font-size: 14px; line-height: 1.5;">
+            <strong style="font-size: 15px; color: #fca5a5;">⚠️ STOP! DO NOT USE FOR REGULAR CARS, SUVs, VANS, OR TRUCKS:</strong><br>
             Using Custom Pricing prevents the vehicle and service from being counted properly on the End of Day report.<br>
-            • If a vehicle needs extra labor (pet hair, mud, stains) or a price adjustment, tap <strong>⬅ Back</strong>, select the normal <strong>Vehicle & Wash Service</strong>, and use <strong>➕ Additional Work</strong> or <strong>🏷️ + Discount</strong> on the ticket!<br>
-            <em style="color: #b91c1c;">• ¡NO USAR para carros normales! Seleccione el vehículo y servicio normal y use "➕ Additional Work" o "🏷️ + Discount". Solo use esta pantalla para Botes, RVs o Motos.</em>
+            • If a vehicle needs extra labor (pet hair, mud, stains) or a price adjustment, tap <strong>⬅ Back</strong>, select the normal <strong>Vehicle &amp; Wash Service</strong>, and use <strong>➕ Additional Work</strong> or <strong>🏷️ + Discount</strong> on the ticket!<br>
+            <em style="color: #fca5a5;">• ¡NO USAR para carros normales! Seleccione el vehículo y servicio normal y use "➕ Additional Work" o "🏷️ + Discount". Solo use esta pantalla para trabajos especiales o Motos.</em>
           </div>
-          <h3 style="margin-bottom: 15px; font-size: 22px;">Add Custom Non-Standard Item (Boats / RVs Only)</h3>
+          <h3 style="margin-bottom: 15px; font-size: 22px; color: #f8fafc;">Add Custom Non-Standard Item</h3>
           <div style="max-width: 420px; margin: 0 auto;">
-            <input type="text" id="customItemName" class="input-field" placeholder="Description (e.g., Boat Wash, RV Wash)">
+            <input type="text" id="customItemName" class="input-field" placeholder="Description (e.g., Motorcycle Detail, Trailer Wash)">
             <input type="number" id="customItemPrice" class="input-field" placeholder="Price ($)" step="0.01">
-            <div style="margin: 10px 0 15px 0; padding: 10px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; text-align: left; display: flex; align-items: center; gap: 10px;">
+            <div style="margin: 10px 0 15px 0; padding: 10px 12px; background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(96, 165, 250, 0.45); border-radius: 10px; text-align: left; display: flex; align-items: center; gap: 10px;">
               <input type="checkbox" id="customCountsAsCar" checked style="transform: scale(1.4); cursor: pointer;">
-              <label for="customCountsAsCar" style="font-size: 14px; font-weight: 700; color: #1e3a8a; cursor: pointer;">🚗 Count this item as 1 Vehicle Washed on EOD Report</label>
+              <label for="customCountsAsCar" style="font-size: 14px; font-weight: 700; color: #bfdbfe; cursor: pointer;">🚗 Count this item as 1 Vehicle Washed on EOD Report</label>
             </div>
             <button class="submit-btn" style="padding: 16px; margin-top: 5px;" onclick="addCustomItem()">ADD TO TICKET</button>
           </div>
@@ -2459,18 +2894,18 @@
     } else if (selectedVehicleType === 'Store') {
       backBtn.style.display = "inline-block";
       grid.innerHTML = `
-        <div style="grid-column: 1 / -1; background: white; padding: 18px 22px; border-radius: 18px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 12px;">
+        <div style="grid-column: 1 / -1; background: linear-gradient(160deg, #232936 0%, #191e28 100%); border: 1px solid rgba(255,255,255,0.1); padding: 18px 22px; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 12px;">
           <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-            <input type="text" id="storeSearchInput" class="input-field" placeholder="🔍 Search store items, chemicals, sizes, brushes..." oninput="renderStoreItems()" style="flex: 1; margin: 0; min-width: 220px; font-size: 15px; background: #f9fafb;">
-            <button onclick="setStoreTab('Store')" id="tabStore" style="padding: 12px 18px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; background: #16a34a; color: white;">🛍️ Store</button>
-            <button onclick="setStoreTab('Chemicals')" id="tabChem" style="padding: 12px 18px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; background: #e5e7eb; color: #374151;">🧪 Chemicals</button>
-            <button onclick="setStoreTab('Equipment & Supplies')" id="tabEquip" style="padding: 12px 18px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; background: #e5e7eb; color: #374151;">🛠️ Equipment & Supplies</button>
-            <button onclick="setStoreTab('All')" id="tabAllStore" style="padding: 12px 18px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; background: #e5e7eb; color: #374151;">All</button>
+            <input type="text" id="storeSearchInput" class="input-field" placeholder="🔍 Search store items, chemicals, sizes, brushes..." oninput="renderStoreItems()" style="flex: 1; margin: 0; min-width: 220px; font-size: 15px;">
+            <button onclick="setStoreTab('Store')" id="tabStore" style="padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); font-weight: 800; cursor: pointer; background: #16a34a; color: white;">🛍️ Store</button>
+            <button onclick="setStoreTab('Chemicals')" id="tabChem" style="padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); font-weight: 800; cursor: pointer; background: #262e3d; color: #cbd5e1;">🧪 Chemicals</button>
+            <button onclick="setStoreTab('Equipment & Supplies')" id="tabEquip" style="padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); font-weight: 800; cursor: pointer; background: #262e3d; color: #cbd5e1;">🛠️ Equipment &amp; Supplies</button>
+            <button onclick="setStoreTab('All')" id="tabAllStore" style="padding: 12px 18px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); font-weight: 800; cursor: pointer; background: #262e3d; color: #cbd5e1;">All</button>
           </div>
         </div>
         <div id="storeSubGrid" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px;"></div>
       `;
-      renderStoreItems();
+      setStoreTab(activeStoreTab);
     } else if (selectedVehicleType === 'Boats' || selectedVehicleType === 'RVs') {
       backBtn.style.display = "inline-block";
       const list = activeBoatRvServices[selectedVehicleType] || [];
@@ -2510,15 +2945,15 @@
     const btnAll = document.getElementById("tabAllStore");
     if (btnChem) {
       if (btnStore) {
-        btnStore.style.background = tab === 'Store' ? '#16a34a' : '#e5e7eb';
-        btnStore.style.color = tab === 'Store' ? 'white' : '#374151';
+        btnStore.style.background = tab === 'Store' ? '#16a34a' : '#262e3d';
+        btnStore.style.color = tab === 'Store' ? 'white' : '#cbd5e1';
       }
-      btnChem.style.background = tab === 'Chemicals' ? '#0891b2' : '#e5e7eb';
-      btnChem.style.color = tab === 'Chemicals' ? 'white' : '#374151';
-      btnEquip.style.background = tab === 'Equipment & Supplies' ? '#166534' : '#e5e7eb';
-      btnEquip.style.color = tab === 'Equipment & Supplies' ? 'white' : '#374151';
-      btnAll.style.background = tab === 'All' ? '#2563eb' : '#e5e7eb';
-      btnAll.style.color = tab === 'All' ? 'white' : '#374151';
+      btnChem.style.background = tab === 'Chemicals' ? '#0891b2' : '#262e3d';
+      btnChem.style.color = tab === 'Chemicals' ? 'white' : '#cbd5e1';
+      btnEquip.style.background = tab === 'Equipment & Supplies' ? '#d97706' : '#262e3d';
+      btnEquip.style.color = tab === 'Equipment & Supplies' ? 'white' : '#cbd5e1';
+      btnAll.style.background = tab === 'All' ? '#2563eb' : '#262e3d';
+      btnAll.style.color = tab === 'All' ? 'white' : '#cbd5e1';
     }
     renderStoreItems();
   }
@@ -2556,37 +2991,37 @@
 
     const families = Object.values(groupedMap);
     if (families.length === 0) {
-      subGrid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #6b7280; font-weight: 600;">No products in this tab yet. Tap 🧪 Chemicals, 🛠️ Equipment & Supplies, or All!</div>`;
+      subGrid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #94a3b8; font-weight: 700;">No products in this tab yet. Tap 🧪 Chemicals, 🛠️ Equipment &amp; Supplies, or All!</div>`;
       return;
     }
 
     subGrid.innerHTML = families.map(fam => {
       fam.variants.sort((a, b) => (sizeOrder[a.sizeLabel] || 99) - (sizeOrder[b.sizeLabel] || 99));
       const isChem = fam.category === "Chemicals";
-      const accentColor = isChem ? "#0e7490" : "#166534";
-      const badgeBg = isChem ? "#ecfeff" : "#dcfce7";
-      const badgeBorder = isChem ? "#67e8f9" : "#86efac";
+      const accentColor = isChem ? "#67e8f9" : "#6ee7b7";
+      const badgeBg = isChem ? "rgba(8, 145, 178, 0.22)" : "rgba(22, 163, 74, 0.2)";
+      const badgeBorder = isChem ? "rgba(34, 211, 238, 0.45)" : "rgba(74, 222, 128, 0.45)";
 
       if (fam.variants.length === 1 && fam.variants[0].sizeLabel === "Standard") {
         const v = fam.variants[0];
         return `
           <div class="card" onclick="addStoreItem(${v.idx})" style="padding: 18px;">
-            <h3 style="font-size: 16px; color: #111827; margin-bottom: 12px;">${fam.baseName}</h3>
-            <div class="price" style="background: ${badgeBg}; color: ${accentColor}; font-size: 16px;">$${v.price.toFixed(2)}</div>
+            <h3 style="font-size: 16px; color: #f8fafc; margin-bottom: 12px;">${fam.baseName}</h3>
+            <div class="price" style="font-size: 16px;">$${v.price.toFixed(2)}</div>
           </div>
         `;
       }
 
       const buttonsHTML = fam.variants.map(v => `
-        <button onclick="addStoreItem(${v.idx})" style="padding: 8px 10px; border-radius: 10px; border: 1px solid ${badgeBorder}; background: ${badgeBg}; color: ${accentColor}; font-weight: 700; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+        <button onclick="addStoreItem(${v.idx})" style="padding: 8px 10px; border-radius: 10px; border: 1px solid ${badgeBorder}; background: ${badgeBg}; color: ${accentColor}; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 6px; transition: 0.15s;">
           <span>${v.sizeLabel}</span>
-          <span style="background: white; padding: 2px 6px; border-radius: 6px;">$${v.price.toFixed(2)}</span>
+          <span style="background: rgba(15, 23, 42, 0.75); color: #fbbf24; padding: 2px 6px; border-radius: 6px;">$${v.price.toFixed(2)}</span>
         </button>
       `).join('');
 
       return `
         <div class="card" style="padding: 18px; cursor: default;">
-          <h3 style="font-size: 16px; color: #111827; margin-bottom: 12px;">🧪 ${fam.baseName}</h3>
+          <h3 style="font-size: 16px; color: #f8fafc; margin-bottom: 12px;">🧪 ${fam.baseName}</h3>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
             ${buttonsHTML}
           </div>
